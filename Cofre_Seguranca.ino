@@ -24,21 +24,52 @@ Keypad keypad = Keypad(
   COLS
 );
 
+const String CORRECT_PIN = "1234";
+String enteredPIN = "";
+
 void setup() {
   lcd.init();
   lcd.backlight();
-  lcd.clear();
-  lcd.setCursor(0, 0);
-  lcd.print(" DIGITAL SAFE ");
-  lcd.setCursor(0, 1);
-  lcd.print("Key: ");
+  showHomeScreen();
 }
 
 void loop() {
   char key = keypad.getKey();
   if (key) {
-    lcd.setCursor(5, 1);
-    lcd.print(key);
-    lcd.print("  ");
+    if (key == '#') {
+      checkPIN();
+    } else if (key == '*') {
+      enteredPIN = "";
+      showHomeScreen();
+    } else if (key >= '0' && key <= '9') {
+      if (enteredPIN.length() < 4) {
+        enteredPIN += key;
+        lcd.setCursor(5 + enteredPIN.length() - 1, 1);
+        lcd.print("*");
+      }
+    }
   }
+}
+
+void showHomeScreen() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(" DIGITAL SAFE ");
+  lcd.setCursor(0, 1);
+  lcd.print("PIN: ");
+}
+
+void checkPIN() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  if (enteredPIN == CORRECT_PIN) {
+    lcd.print("ACCESS GRANTED");
+  } else {
+    lcd.print("WRONG PIN!");
+    lcd.setCursor(0, 1);
+    lcd.print("TRY AGAIN");
+    delay(1500);
+  }
+  enteredPIN = "";
+  showHomeScreen();
 }
