@@ -54,3 +54,27 @@ void setup() {
   pinMode(BUZZER, OUTPUT);
   digitalWrite(GREEN_LED, LOW);
   digitalWrite(RED_LED, LOW);
+
+    // Inicia o sistema com o cofre trancado
+  safeLatch.attach(SERVO_PIN);
+  safeLatch.write(LOCKED_POS);
+
+  showHomeScreen();
+}
+
+void loop() {
+  char key = keypad.getKey();
+  if (key) {
+    // Emite um bipe curto a cada tecla pressionada
+    tone(BUZZER, 1000, 50);
+
+    // '#' = confirmar senha (Enter)
+    if (key == '#') {
+      checkPIN();
+    }
+    // '*' = limpar senha digitada
+    else if (key == '*') {
+      enteredPIN = "";
+      showHomeScreen();
+    }
+
