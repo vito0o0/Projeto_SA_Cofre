@@ -98,3 +98,33 @@ void showHomeScreen() {
   lcd.setCursor(0, 1);
   lcd.print("PIN: ");
 }
+
+// Verifica a senha digitada e executa a ação correspondente
+void checkPIN() {
+  // Senha correta: destranca o cofre
+  if (enteredPIN == CORRECT_PIN) {
+    wrongAttempts = 0;
+    digitalWrite(RED_LED, LOW);
+    digitalWrite(GREEN_LED, HIGH);
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("ACCESS GRANTED");
+    lcd.setCursor(0, 1);
+    lcd.print("UNLOCKING...");
+
+    // Som de confirmação (acesso liberado)
+    tone(BUZZER, 1500, 150);
+    delay(200);
+    tone(BUZZER, 2000, 200);
+
+    // Abre a tranca e mantém aberta por 4 segundos
+    safeLatch.write(UNLOCKED_POS);
+    delay(4000);
+
+    // Tranca o cofre novamente
+    safeLatch.write(LOCKED_POS);
+    digitalWrite(GREEN_LED, LOW);
+    enteredPIN = "";
+    showHomeScreen();
+  }
+
