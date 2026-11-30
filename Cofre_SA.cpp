@@ -153,3 +153,20 @@ void checkPIN() {
       lcd.setCursor(0, 1);
       lcd.print("WAIT 5 SEC");
       digitalWrite(RED_LED, HIGH);
+
+    // Tons alternados de sirene (1 segundo por repetição, totalizando 5 segundos)
+      for (int i = 0; i < 5; i++) {
+        tone(BUZZER, 700, 400);
+        delay(500);
+        tone(BUZZER, 1200, 400);
+        delay(500);
+      }
+
+      digitalWrite(RED_LED, LOW);
+      wrongAttempts = 0;
+    }
+
+    showHomeScreen();
+  }
+}
+
