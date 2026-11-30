@@ -38,3 +38,19 @@ Keypad keypad = Keypad(
   ROWS,
   COLS
 );
+
+const String CORRECT_PIN = "1234"; // Senha correta padrão
+String enteredPIN = "";            // Armazena a senha digitada até o momento
+int wrongAttempts = 0;             // Contador de tentativas incorretas consecutivas
+
+void setup() {
+  // Inicializa o display LCD
+  lcd.init();
+  lcd.backlight();
+
+  // Configura LEDs e buzzer como saída e inicia todos desligados
+  pinMode(GREEN_LED, OUTPUT);
+  pinMode(RED_LED, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+  digitalWrite(GREEN_LED, LOW);
+  digitalWrite(RED_LED, LOW);
