@@ -16,3 +16,25 @@ const int UNLOCKED_POS = 80;  // Posição destrancada (80 graus)
 const int GREEN_LED = 10;
 const int RED_LED = 11;
 const int BUZZER = 12;
+
+// Configuração do teclado matricial 4x4
+const byte ROWS = 4;
+const byte COLS = 4;
+char keys[ROWS][COLS] = {
+  {'1', '2', '3', 'A'},
+  {'4', '5', '6', 'B'},
+  {'7', '8', '9', 'C'},
+  {'*', '0', '#', 'D'}
+};
+
+// Pinagem do teclado: linhas nos pinos D2-D5, colunas nos pinos D6, D7, D8 e A1
+byte rowPins[ROWS] = {2, 3, 4, 5};
+byte colPins[COLS] = {6, 7, 8, A1};
+
+Keypad keypad = Keypad(
+  makeKeymap(keys),
+  rowPins,
+  colPins,
+  ROWS,
+  COLS
+);
