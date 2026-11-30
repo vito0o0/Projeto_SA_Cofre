@@ -94,7 +94,7 @@ void loop() {
 void showHomeScreen() {
   lcd.clear();
   lcd.setCursor(0, 0);
-  lcd.print(" DIGITAL SAFE ");
+  lcd.print(" COFRE DIGITAL ");
   lcd.setCursor(0, 1);
   lcd.print("PIN: ");
 }
@@ -108,9 +108,9 @@ void checkPIN() {
     digitalWrite(GREEN_LED, HIGH);
     lcd.clear();
     lcd.setCursor(0, 0);
-    lcd.print("ACCESS GRANTED");
+    lcd.print("COFRE DIGITAL");
     lcd.setCursor(0, 1);
-    lcd.print("UNLOCKING...");
+    lcd.print("DESTRAVANDO...");
 
     // Som de confirmação (acesso liberado)
     tone(BUZZER, 1500, 150);
@@ -135,9 +135,9 @@ void checkPIN() {
     digitalWrite(RED_LED, HIGH);
     lcd.clear();
     lcd.setCursor(0, 0);
-    lcd.print("WRONG PIN!");
+    lcd.print("SENHA INCORRETA!");
     lcd.setCursor(0, 1);
-    lcd.print("TRY AGAIN");
+    lcd.print("TENTE NOVAMENTE");
 
     // Tom grave de erro
     tone(BUZZER, 400, 500);
@@ -149,9 +149,9 @@ void checkPIN() {
     if (wrongAttempts >= 3) {
       lcd.clear();
       lcd.setCursor(0, 0);
-      lcd.print("ALARM!");
+      lcd.print("ALARME!");
       lcd.setCursor(0, 1);
-      lcd.print("WAIT 5 SEC");
+      lcd.print("AGUARDE 5 SEG");
       digitalWrite(RED_LED, HIGH);
 
     // Tons alternados de sirene (1 segundo por repetição, totalizando 5 segundos)
