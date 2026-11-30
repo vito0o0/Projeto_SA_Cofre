@@ -78,3 +78,23 @@ void loop() {
       showHomeScreen();
     }
 
+   // Aceita apenas dígitos numéricos, com limite de até 4 caracteres
+    else if (key >= '0' && key <= '9') {
+      if (enteredPIN.length() < 4) {
+        enteredPIN += key;
+        // Exibe um asterisco (*) no LCD para cada dígito inserido
+        lcd.setCursor(5 + enteredPIN.length() - 1, 1);
+        lcd.print("*");
+      }
+    }
+  }
+}
+
+// Desenha a tela inicial padrão no LCD
+void showHomeScreen() {
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print(" DIGITAL SAFE ");
+  lcd.setCursor(0, 1);
+  lcd.print("PIN: ");
+}
