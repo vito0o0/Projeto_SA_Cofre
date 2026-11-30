@@ -128,3 +128,28 @@ void checkPIN() {
     showHomeScreen();
   }
 
+  // Senha incorreta
+  else {
+    wrongAttempts++;
+    digitalWrite(GREEN_LED, LOW);
+    digitalWrite(RED_LED, HIGH);
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("WRONG PIN!");
+    lcd.setCursor(0, 1);
+    lcd.print("TRY AGAIN");
+
+    // Tom grave de erro
+    tone(BUZZER, 400, 500);
+    delay(1500);
+    digitalWrite(RED_LED, LOW);
+    enteredPIN = "";
+
+    // Após 3 tentativas erradas seguidas, dispara o alarme e bloqueia por 5 segundos
+    if (wrongAttempts >= 3) {
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("ALARM!");
+      lcd.setCursor(0, 1);
+      lcd.print("WAIT 5 SEC");
+      digitalWrite(RED_LED, HIGH);
